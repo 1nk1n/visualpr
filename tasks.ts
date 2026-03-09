@@ -51,3 +51,20 @@ const book2 = createBook({
 
 console.log('Книга', book1)
 console.log('Книга', book2)
+
+console.log('======================================================================');
+console.log('3 Задание');
+
+function calculateArea(shape: 'circle', radius: number):number;
+function calculateArea(shape: 'square', side: number):number;
+function calculateArea(shape: 'circle'|'square', param: number):number{
+    if (shape=='circle'){
+        return Math.PI * param * param;
+    }
+    else{
+        return param * param;
+    }
+}
+
+console.log('Площадь круга с радиусом 7 = ', calculateArea("circle", 7));
+console.log('Площадь квадрата со стороной 3 = ', calculateArea("square", 3));
