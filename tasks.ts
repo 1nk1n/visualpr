@@ -68,3 +68,23 @@ function calculateArea(shape: 'circle'|'square', param: number):number{
 
 console.log('Площадь круга с радиусом 7 = ', calculateArea("circle", 7));
 console.log('Площадь квадрата со стороной 3 = ', calculateArea("square", 3));
+
+console.log('======================================================================');
+console.log('4 Задание');
+
+type Status = 'active' | 'inactive'| 'new'
+
+function getStatusColor(status:Status): string{
+    if (status == 'active'){
+         return 'Зеленый';}
+    if (status=='inactive'){
+        return 'Красный';
+    }
+    else{
+        return 'Желтый'
+    }
+}
+
+console.log('active --', getStatusColor('active'));
+console.log('inactive --', getStatusColor('inactive'));
+console.log('new --', getStatusColor('new'));
