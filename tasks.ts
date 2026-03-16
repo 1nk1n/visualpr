@@ -111,5 +111,18 @@ console.log('First("мир", true):', First('мир', true));
 console.log('Second("  мир  "):', Second('  мир  '));
 console.log('Second("  мир  ", true):', Second('  мир  ', true));
 
+console.log("=======================================================================");
+console.log("6 задание");
+function getFirstElement<T>(arr: T[]): T | undefined{
+    return arr[0];
+}
+
+const number = [1,2,3,4,5];
+const animal = ['fox', 'dog', 'cat'];
+const emp = [];
+console.log('Первый элемент среди чисел', getFirstElement(number));
+console.log('Первый элемент среди строк', getFirstElement(animal));
+console.log('Пустой массив', getFirstElement(emp));
+
 
 
