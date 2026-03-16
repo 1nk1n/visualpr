@@ -88,3 +88,28 @@ function getStatusColor(status:Status): string{
 console.log('active --', getStatusColor('active'));
 console.log('inactive --', getStatusColor('inactive'));
 console.log('new --', getStatusColor('new'));
+
+
+console.log("=======================================================================");
+console.log("5 задание");
+type StringFormatter = (input: string, uppercase?: boolean) => string;
+const First: StringFormatter = (input, uppercase= false)=> {
+    if(!input) return input;
+
+    let result = input[0].toUpperCase() + input.slice(1)
+    return uppercase ? result.toUpperCase() : result;
+};
+
+const Second: StringFormatter = (input, uppercase = false) =>{
+    let result= input.trim()
+    return uppercase ? result.toUpperCase(): result;
+
+}
+
+console.log('First("мир"):', First('мир'));
+console.log('First("мир", true):', First('мир', true));
+console.log('Second("  мир  "):', Second('  мир  '));
+console.log('Second("  мир  ", true):', Second('  мир  ', true));
+
+
+
