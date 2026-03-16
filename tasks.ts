@@ -125,4 +125,46 @@ console.log('Первый элемент среди строк', getFirstElement
 console.log('Пустой массив', getFirstElement(emp));
 
 
+console.log("=======================================================================");
+console.log("7 задание");
+
+interface HasId{
+    id: number;
+}
+
+function findById<T extends HasId>(item: T[], id: number): T | undefined{
+    for (let i = 0; i < item.length; i++) {
+        if (item[i].id === id) {
+            return item[i];
+        }
+    }
+    return undefined;
+}
+
+interface Users extends HasId{
+    name: string;
+}
+
+interface Books extends HasId{
+    author: string;
+}
+
+const User: Users[] = [
+    {id: 1 ,name:'Алексей'},
+    {id: 2 ,name:'Сергей'},
+    {id: 3 ,name:'Станислав'},
+    {id: 4 ,name:'Мария'}
+];
+
+const Book: Books[] = [
+    {id: 103 ,author:'Алексей'},
+    {id: 102 ,author:'Сергей'},
+    {id: 12 ,author:'Станислав'},
+    {id: 23 ,author:'Мария'}
+];
+
+console.log('Поиск юзера с id=2', findById(User, 2))
+console.log('Поиск книги с id=102', findById(Book, 102))
+
+
 
