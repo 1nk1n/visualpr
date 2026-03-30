@@ -12,7 +12,7 @@
     "test:run": "vitest run",
     "coverage": "vitest run --coverage"
   },
-  "name": "csv-to-json",
+  "name": "tipbez",
   "version": "1.0.0",
   "type": "module"
 }
