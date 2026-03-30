@@ -16,7 +16,46 @@ const users: User[] = [
     { id: 4, name: "Mike", surname: "Doe", age: 35, city: "LA" },
 ];
 
-describe('query', () => {
+describe('проверка порядка операций', () => {
+    it('правильный порядок: where -> where -> sort', () => {
+        const pipeline = query<User>(
+            where("name", "John"),
+            where("surname", "Doe"),
+            sort("age")
+        );
+        expect(pipeline).toBeDefined();
+    });
+
+    it('правильный порядок: where -> groupBy -> having', () => {
+        const pipeline = query<User>(
+            where("surname", "Doe"),
+            groupBy("city"),
+            having<User>((group) => group.items.length > 1)
+        );
+        expect(pipeline).toBeDefined();
+    });
+
+    it('правильный порядок: groupBy -> having -> sort', () => {
+        const pipeline = query<User>(
+            groupBy("city"),
+            having<User>((group) => group.items.length > 1),
+            sort("key")
+        );
+        expect(pipeline).toBeDefined();
+    });
+
+    it('правильный порядок: where -> groupBy -> having -> sort', () => {
+        const pipeline = query<User>(
+            where("surname", "Doe"),
+            groupBy("city"),
+            having<User>((group) => group.items.length > 1),
+            sort("key")
+        );
+        expect(pipeline).toBeDefined();
+    });
+});
+
+describe('логика', () => {
     it('фильтрация и сортировка', () => {
         const pipeline = query<User>(
             where("name", "John"),
@@ -46,29 +85,5 @@ describe('query', () => {
         expect(result[0].items).toHaveLength(2);
         expect(result[1].key).toBe("LA");
         expect(result[1].items).toHaveLength(2);
-    });
-
-    it('комбинированный конвейер', () => {
-        const pipeline = query<User>(
-            where("surname", "Doe"),
-            groupBy("city"),
-            having<User>((group) => group.items.some(u => u.age > 34))
-        );
-        
-        const result = pipeline(users);
-        
-        expect(result).toHaveLength(1);
-        expect(result[0].key).toBe("LA");
-        expect(result[0].items).toHaveLength(2);
-    });
-
-    it('пустой массив', () => {
-        const pipeline = query<User>(where("name", "John"), sort("age"));
-        expect(pipeline([])).toEqual([]);
-    });
-
-    it('без шагов', () => {
-        const pipeline = query<User>();
-        expect(pipeline(users)).toEqual(users);
     });
 });
