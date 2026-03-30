@@ -38,3 +38,21 @@ export const sort: Sort<any> = (key) => {
         return 0;
     });
 };
+
+export const groupBy: GroupBy<any> = (key) => {
+    return (data: any[]): Group<any, any>[] => {
+        const groupsMap: Record<string, Group<any, any>> = {};
+        for (const item of data) {
+            const groupKey = String(item[key]);
+            if (!groupsMap[groupKey]) {
+                groupsMap[groupKey] = { key: item[key], items: [] };
+            }
+            groupsMap[groupKey].items.push(item);
+        }
+        return Object.values(groupsMap);
+    };
+};
+
+export const having: Having<any> = (predicate) => {
+    return (groups: Group<any, any>[]) => groups.filter(predicate);
+};
