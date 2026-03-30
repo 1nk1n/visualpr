@@ -24,3 +24,17 @@ export function query<T>(...steps: ((data: any) => any)[]): Transform<T> {
         return result as T[];
     };
 }
+
+export const where: Where<any> = (key, value) => {
+    return (data: any[]) => data.filter(item => item[key] === value);
+};
+
+export const sort: Sort<any> = (key) => {
+    return (data: any[]) => [...data].sort((a, b) => {
+        const av = a[key];
+        const bv = b[key];
+        if (av < bv) return -1;
+        if (av > bv) return 1;
+        return 0;
+    });
+};
