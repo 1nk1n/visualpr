@@ -39,3 +39,32 @@ describe('csvToJSON', () => {
         expect(() => csvToJSON(csvData, ';')).toThrow('CSV должен содержать заголовки и хотя бы одну строку данных');
     });
 });
+
+describe('formatCSVFileToJSONFile', () => {
+    it('читает CSV и записывает JSON с правильными параметрами', async () => {
+        const mockReadFile = readFile as any;
+        mockReadFile.mockResolvedValue('name;age\nJohn;25\nJane;30');
+        await formatCSVFileToJSONFile('input.csv', 'output.json', ';');
+        
+        // Проверяем, что writeFile вызван с правильными данными
+        const mockWriteFile = writeFile as any;
+        expect(mockWriteFile).toHaveBeenCalledTimes(1);
+        expect(mockWriteFile).toHaveBeenCalledWith(
+            'output.json',
+            JSON.stringify([
+                { name: 'John', age: 25 },
+                { name: 'Jane', age: 30 }
+            ], null, 2),
+            'utf-8'
+        );
+    });
+
+    it('ошибку при проблемах с чтением файла', async () => {
+        const mockReadFile = readFile as any;
+        mockReadFile.mockRejectedValue(new Error('Файл не найден'));
+        
+        await expect(formatCSVFileToJSONFile('nonexistent.csv', 'out.json', ';'))
+            .rejects
+            .toThrow('Ошибка обработки CSV файла: Файл не найден');
+    });
+});
