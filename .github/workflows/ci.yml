@@ -2,9 +2,9 @@ name: CI Tests
 
 on:
   push:
-    branches: [ lab1, main, master ]
+    branches: [ lab3 ]  
   pull_request:
-    branches: [ main, master ]
+    branches: [ lab3 ]  
 
 jobs:
   test:
@@ -24,4 +24,4 @@ jobs:
         run: npm ci
         
       - name: Run tests
-        run: npm run test:run
+        run: npm test  
