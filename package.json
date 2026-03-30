@@ -11,5 +11,8 @@
     "test:ui": "vitest --ui",
     "test:run": "vitest run",
     "coverage": "vitest run --coverage"
-  }
+  },
+  "name": "csv-to-json",
+  "version": "1.0.0",
+  "type": "module"
 }
