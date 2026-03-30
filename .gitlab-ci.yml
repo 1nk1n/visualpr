@@ -13,6 +13,6 @@ before_script:
 test:
   stage: test
   script:
-    - npm run test:run
+    - npm test
   only:
-    - lab1
+    - lab3
