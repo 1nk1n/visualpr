@@ -4,7 +4,7 @@ export default defineConfig({
     test: {
         globals: true,
         environment: 'node',
-        include: ['tests/tipbez.test.ts'],
+        include: ['tests/types.test.ts'],
 
     },
 });
